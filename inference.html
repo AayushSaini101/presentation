@@ -841,6 +841,49 @@ main[data-topic=community] footer b {color:var(--e)}
 .contact-dialog .modal-top {background:var(--bg)}
 .contact-dialog .profiles {margin:25px 0;justify-content:center;gap:8vw}
 .contact-dialog .profiles img {width:min(32vw,53vh);height:auto}
+/* Feed-forward paths and the two-GPU deployment */
+.ff-select {display:flex;align-items:center;justify-content:space-between}
+.ff-select p {font-size:28px;line-height:1.38}
+.ff-select .choices {width:322px}
+.ff-select .choices button {font:500 23px/1.2 var(--m)}
+.ff-layout {display:grid;grid-template-columns:494px 1fr;gap:74px;margin-top:27px}
+.ff-layout section {border-top:1px solid var(--line);padding-top:16px}
+.ff-layout h3 {font-size:35px;line-height:1.2}
+.ff-layout p {font-size:25px;line-height:1.32;margin:6px 0 16px}
+.ff-layout svg {width:100%;display:block}
+.ff-layout text,.case-stage .tp-diagram text {font:500 28px var(--s);letter-spacing:-.015em;fill:var(--fg);text-anchor:middle}
+.ff-block>rect {fill:var(--surface);stroke:var(--border);stroke-width:1.8}
+.ff-idle>rect {stroke:var(--line);fill:var(--bg)}
+.ff-idle text {fill:var(--muted)}
+.ff-active>rect,.ff-router>rect,.ff-result>rect {stroke:var(--signal);stroke-width:2;fill:color-mix(in srgb,var(--signal) 12%,var(--bg))}
+.ff-active {--signal:var(--g)}
+.ff-router {--signal:var(--c)}
+.ff-result {--signal:var(--e)}
+.ff-active text,.ff-router text,.ff-result text,.case-stage .tp-diagram .ff-result {fill:var(--signal)}
+.ff-route {stroke-dasharray:1;stroke:var(--g);stroke-width:3;fill:none}
+.ff-pulse {opacity:0;fill:var(--e)}
+.tp-shard .tp-unit {fill:var(--g);stroke:none}
+.gpu-story>.choices {width:717px;margin-bottom:22px}
+.gpu-story>.choices button {font-size:22px}
+.gpu-story>.choices button:last-child {flex:1.65}
+.gpu-story .case-copy h3 {font-size:46px}
+.gpu-story .case-copy p {font-size:28px}
+.gpu-story .case-buttons {margin-top:28px}
+.gpu-story .case-stage {min-height:428px}
+.expert-placement {display:grid;gap:29px;position:relative;padding-top:4px}
+.expert-total,.expert-cells>div {display:flex;align-items:center;justify-content:space-between}
+.expert-total {font-size:28px}
+.expert-total strong {color:var(--g);font-weight:500;font-variant-numeric:tabular-nums}
+.expert-cells {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:13px 0}
+.expert-cells>div {border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:13px 20px;font:500 26px/1.25 var(--m)}
+.expert-cells>div b {color:var(--muted);font-weight:500}
+.expert-cells>div code {font:inherit;color:var(--fg)}
+.expert-cells>div:is([data-expert="1"],[data-expert="5"]) {background:color-mix(in srgb,var(--c) 12%,var(--bg));border-color:var(--c);z-index:1}
+.expert-cells>div:is([data-expert="1"],[data-expert="5"]) b {color:var(--c)}
+.assignment-track {height:12px;border-radius:4px;background:var(--track);overflow:hidden}
+.assignment-track i {display:block;height:100%;background:var(--g);border-radius:4px;transform-origin:left}
+.gpu-story:has(.choices button:last-child[aria-pressed=true]) .assignment-track i {background:var(--e)}
+.gpu-story:has(.choices button:last-child[aria-pressed=true]) .expert-total strong {color:var(--e)}
 </style>
 <style>
 /* IBM Plex font license in assets/inference-fonts/OFL.txt */
@@ -888,7 +931,11 @@ const refs=[
 ['Hugging Face, company founders and roles','https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition'],
 ['September 2025 launch report','https://developers.redhat.com/articles/2025/09/11/vllm-semantic-router-improving-efficiency-ai-reasoning'],
 ['July 2026 project update','https://vllm.ai/blog/2026-07-21-vllm-sr-new-chapter-mom'],
-['November 2026 project figures','https://semantic-router.org/']]
+['November 2026 project figures','https://semantic-router.org/'],
+['Mistral AI, Mixtral of experts','https://mistral.ai/news/mixtral-of-experts/'],
+['Jiang et al., Mixtral of Experts','https://arxiv.org/abs/2401.04088'],
+['vLLM, parallelism and scaling','https://docs.vllm.ai/en/latest/serving/parallelism_scaling/'],
+['vLLM, expert parallel deployment and load balancing','https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/']]
 const label=t=>'<div class="label">'+t+'</div>', row=t=>'<div class="row">'+t+'</div>',panel=(t,x)=>'<div class="panel">'+label(t)+x+'</div>'
 const btn=(t,f,k='')=>'<button class="'+k+'" onclick="'+f+'">'+t+'</button>'
 const fmt=x=>x.toLocaleString('en-US'),bar=(k,w,l=0)=>'<div class="bar '+k+'" style="width:'+w+'%;left:'+l+'%"></div>'
@@ -966,7 +1013,7 @@ function nextTokenView(){
 }
 
 // The same small vocabulary and setting carry through the inference walkthrough.
-const walkthrough=['intro','nextToken','pipeline']
+const walkthrough=['intro','nextToken','pipeline','architectures']
 function toyOutput(temperature=1){
   const h=state.choice===1?[0,1]:[1,0]
   const candidates=[['salt',[2,0]],['ball',[0,2]],['water',[1,1]]].map(([word,v])=>({
@@ -1004,6 +1051,148 @@ function pipelineView(){
     <svg class="process-turn seq" viewBox="0 0 1452 74" aria-hidden="true"><path d="M1290 1V23Q1290 37 1276 37H176Q162 37 162 51V72M155 64L162 72L169 64"/></svg>
     <div class="process-row">${group(4)}</div>
   </div>`
+}
+
+// Compare computation inside one layer with deployment of that layer across GPUs.
+slide('architectures','Serving challenges','Dense vs. MoE in a Transformer layer','',architectureView,
+  'Mixtral 8×7B has <b class="blue-text">46.7B</b> parameters in total and uses <b class="blue-text">12.9B</b> per token.',
+  'Parameter counts from Mistral AI. Expert choices and weights are illustrative. They can change with context and layer.',
+  'Step 4 par wapas aate hain. Attention ke baad token ka vector feed-forward layer mein jaata hai. Dense model mein har token us layer ka wahi network use karta hai. Sparse MoE mein kai chhote feed-forward networks hote hain. Inhe experts bolte hain. Mixtral mein har layer ka router har token ke liye aath mein se do experts chunta hai aur unke outputs ka weighted sum leta hai. 1 aur 2 se salt aur ball switch karke dekhiye. Ye example weights hain. Kisi word ka expert fixed nahi hota, context aur layer bhi matter karte hain. Router yahan model ke andar hai. Aage semantic router poori request ke liye model choose karega. Ab sawaal hai, agar sirf do experts chal rahe hain, toh GPU memory kitni chahiye?', [33,34])
+function architectureView(){
+  const ball=state.choice===1
+  const word=ball?'ball':'salt'
+  const [a,b,weight]=ball?[3,8,60]:[2,6,70]
+  const result=`${weight}% of E${a}’s output + ${100-weight}% of E${b}’s output`
+  const path=(d,phase)=>`<path class="ff-route" d="${d}" pathLength="1" data-phase="${phase}"/>`
+  const block=(x,y,w,text,cls='')=>`<g class="ff-block ${cls}">
+    <rect x="${x-w/2}" y="${y-32}" width="${w}" height="64" rx="10"/>
+    <text x="${x}" y="${y+9}">${text}</text></g>`
+  const cx=i=>57+(i-1)*110
+  return `<div class="ff-compare">
+    <div class="ff-select"><p>Which feed-forward networks process this token at step 4?</p>
+      ${choices(['salt','ball'],ball?1:0,'pick')}</div>
+    <div class="ff-layout">
+      <section><h3 class="blue-text">Dense</h3>
+        <p>Every token uses the same network.</p>
+        <svg viewBox="0 0 494 352" role="img" aria-label="The token ${word} goes through the same feed-forward network as every other token.">
+          ${path('M247 70 V144',0)}${path('M247 208 V282',1)}
+          ${block(247,38,160,'“'+word+'”')}
+          ${block(247,176,410,'Feed-forward network','ff-active')}
+          ${block(247,314,254,'Output vector','ff-result')}
+        </svg>
+      </section>
+      <section><h3 class="ember-text">Sparse mixture of experts (MoE)</h3>
+        <p>Mixtral’s router picks two of eight feed-forward networks, called experts.</p>
+        <svg viewBox="0 0 884 352" role="img" aria-label="For ${word}, the router selects experts ${a} and ${b}. Their outputs combine with weights ${weight} and ${100-weight} percent.">
+          ${[a,b].map(i=>path(`M442 70 C442 108 ${cx(i)} 103 ${cx(i)} 144`,0)+
+              path(`M${cx(i)} 208 C${cx(i)} 249 442 244 442 282`,1)).join('')}
+          ${block(442,38,344,'“'+word+'” → Router','ff-router')}
+          ${Array.from({length:8},(_,j)=>block(cx(j+1),176,88,'E'+(j+1),[a,b].includes(j+1)?'ff-active':'ff-idle')).join('')}
+          ${block(442,314,590,result,'ff-result')}
+        </svg>
+      </section>
+    </div>
+  </div>`
+}
+
+const servingModes=[
+  {title:'Tensor parallelism',button:'Switch to MoE',
+   copy:'Each GPU holds part of a weight matrix. Both process the same eight tokens, then add their partial results.',
+   takeaway:'If the weights and KV cache fit on one GPU, start there. Splitting a layer adds communication.',
+   notes:'Dense model agar ek GPU par weights aur KV cache ke saath fit ho jaata hai, wahin se shuru karo. Yahan hum ek bade model ka example le rahe hain. Tensor parallelism mein ek matrix ke alag parts do GPUs par hain. Dono GPUs wahi aath tokens process karte hain. vLLM mein do GPUs ke liye <code>--tensor-parallel-size 2</code> use kar sakte hain. Row-parallel projection mein partial results add hote hain. Ab poochho, MoE mein kya har GPU ko har token dekhna padega?'},
+  {title:'Expert parallelism',button:'Rebalance experts',
+   copy:'Each GPU holds four experts. We send each token to two experts, then combine their outputs. Which GPU has more work?',
+   takeaway:'All eight experts need memory. Sending tokens between GPUs takes time, and a busy GPU can delay the batch.',
+   notes:'Expert parallelism mein hum poore experts ko alag GPUs par rakh sakte hain. Router jis expert ko chunta hai, token ka vector us GPU tak jaata hai. Phir outputs combine hote hain. Aath tokens ke do-do experts, yaani solah assignments. Same cost maan ke dekho, GPU 0 ke paas 13 hain aur GPU 1 ke paas 3. Kaunsa GPU wait karega? Dono GPUs ko mila kar saare expert weights ke liye memory chahiye, bhale hi ek token sirf do experts use kare. MoE mein tensor parallelism bhi possible hai. Supported MoE model par <code>--enable-expert-parallel</code> se expert parallelism enable kar sakte hain. Alag GPUs ko token vectors bhejne aur results wapas laane ke liye aksar all-to-all communication hota hai.'},
+  {title:'Balancing experts in vLLM',button:'Back to dense',
+   copy:'If the imbalance persists, vLLM’s Expert Parallel Load Balancer can move experts. Swapping E1 and E5 here keeps every routing choice intact.',
+   takeaway:'Test with real traffic. Compare p95 latency and tokens per second before and after rebalancing.',
+   notes:'Agar kaafi batches mein yahi pattern dikhe, vLLM ka Expert Parallel Load Balancer placement badal sakta hai. Is example mein E1 aur E5 ki jagah swap hoti hai. Router ki choices same hain. E1 ke chhe assignments doosre GPU par aur E5 ka ek pehle GPU par. Ab aath aur aath. Real deployment mein placement badalne ki cost, network traffic aur KV cache ke liye bachi memory check karo. Supported setup mein <code>--enable-eplb</code> se balancing on kar sakte hain. Counts barabar hone se latency ki guarantee nahi milti.'}
+]
+slide('gpuServing','Serving challenges','How do these models run across GPUs?',
+  'Follow one batch of eight tokens through the feed-forward layer on two GPUs.',gpuServingView,
+  servingModes[0].takeaway,
+  'Illustrative deployment. MoE models can use both tensor and expert parallelism. Actual latency depends on hardware and traffic.',
+  'Use 1, 2 and 3 to switch views, or advance one step at a time.',[35,36])
+function denseShards(){
+  return `<svg class="tp-diagram" viewBox="0 0 800 330" role="img" aria-label="The same eight tokens go to both GPUs. Each computes a partial result using its own matrix shard. A sum combines the results.">
+    <g class="tp-connect">${[183,617].map(x=>`<path class="ff-route" pathLength="1" data-phase="0" d="M400 49 C400 85 ${x} 63 ${x} 103"/>
+      <path class="ff-route" pathLength="1" data-phase="1" d="M${x} 225 C${x} 264 400 238 400 278"/>`).join('')}</g>
+    <text x="400" y="31">8 token vectors</text>
+    ${[0,1].map(i=>`<g class="ff-active tp-shard" transform="translate(${5+434*i} 103)">
+      <rect width="356" height="122" rx="13"/>
+      <text x="178" y="42">GPU ${i} · Shard ${i?'B':'A'}</text>
+      ${Array.from({length:8},(_,j)=>`<rect class="tp-unit" x="${26+j*39}" y="68" width="30" height="30" rx="5"/>`).join('')}</g>`).join('')}
+    <text class="ff-result" x="400" y="312">Sum the partial results</text>
+  </svg>`
+}
+// Each pair represents the two distinct experts selected by a token in this sample batch.
+const assignmentPairs=[[1,2],[1,2],[1,3],[1,4],[1,5],[1,6],[2,3],[2,7]]
+function expertPlacement(balanced){
+  const counts=Array.from({length:8},(_,i)=>assignmentPairs.filter(pair=>pair.includes(i+1)).length)
+  const placement=balanced?[[5,2,3,4],[1,6,7,8]]:[[1,2,3,4],[5,6,7,8]]
+  return `<div class="expert-placement">
+    ${placement.map((ids,gpu)=>{
+      const total=ids.reduce((count,id)=>count+counts[id-1],0)
+      return `<div class="expert-rank">
+        <div class="expert-total"><b>GPU ${gpu}</b><strong>${total} assignments</strong></div>
+        <div class="expert-cells">${ids.map(id=>`<div data-expert="${id}">
+          <b>E${id}</b><code>${counts[id-1]}</code></div>`).join('')}</div>
+        <div class="assignment-track"><i style="width:${100*total/(assignmentPairs.length*2)}%"></i></div>
+      </div>`
+    }).join('')}
+  </div>`
+}
+function gpuServingView(){
+  const mode=servingModes[stage]
+  return `<div class="gpu-story">
+    ${choices(['Dense','MoE','MoE after balancing'],stage,'selectServingMode')}
+    <div class="case-scene">
+      <div class="case-copy"><h3>${mode.title}</h3><p>${mode.copy}</p>
+        <div class="case-buttons">${btn(mode.button+icon(stage===2?'replay':'right'),'selectServingMode('+((stage+1)%3)+')','primary')}</div>
+      </div>
+      <div class="case-stage" aria-live="polite">
+        ${label(stage?'8 tokens × 2 experts = 16 assignments':'One matrix across two GPUs')}
+        ${stage?expertPlacement(stage===2):denseShards()}
+      </div>
+    </div>
+  </div>`
+}
+function selectServingMode(i){
+  const previous=stage
+  const hadFocus=main.querySelector('.gpu-story .choices')?.contains(document.activeElement)
+  stage=i
+  render()
+  if(hadFocus)main.querySelector('.gpu-story .choices [aria-pressed=true]').focus({preventScroll:true})
+  if(previous&&i&&i!==previous&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const rows=main.querySelectorAll('.expert-rank')
+    const dy=rows[1].offsetTop-rows[0].offsetTop
+    for(const id of [1,5]){
+      const tile=main.querySelector('[data-expert="'+id+'"]')
+      const delta=rows[0].contains(tile)?dy:-dy
+      tile.animate([{transform:`translateY(${delta}px)`},{transform:`translate(${delta>0?62:-62}px,${delta/2}px) scale(.66)`},{transform:'none'}],{duration:760,easing:'ease-in-out'})
+    }
+  }
+}
+function animateModel(){
+  const paint=(node,frames,delay,duration)=>node.animate(frames,{delay,duration,easing:'ease-in-out',fill:'backwards'})
+  main.querySelectorAll('.ff-route').forEach(path=>{
+    const delay=Number(path.dataset.phase)*930
+    paint(path,[{strokeDashoffset:1},{strokeDashoffset:0}],delay+100,630)
+    const point=document.createElementNS('http://www.w3.org/2000/svg','circle')
+    point.setAttribute('r','7')
+    point.setAttribute('class','ff-pulse')
+    path.parentNode.appendChild(point)
+    const length=path.getTotalLength()
+    const frames=Array.from({length:31},(_,i)=>{
+      const p=path.getPointAtLength(length*i/30)
+      return {transform:`translate(${p.x}px,${p.y}px)`,opacity:i===0||i===30?0:1}
+    })
+    paint(point,frames,delay+100,630)
+  })
+  main.querySelectorAll('.ff-active,.ff-result').forEach(el=>paint(el,[{opacity:.18},{opacity:1}],el.classList.contains('ff-result')?1500:560,370))
+  main.querySelectorAll('.assignment-track i').forEach(el=>paint(el,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],stage===2?610:130,560))
+  main.querySelectorAll('.expert-total strong').forEach(el=>paint(el,[{opacity:0},{opacity:1}],stage===2?700:400,350))
 }
 
 // Each serving challenge has its own address and an in-slide project reveal.
@@ -1219,9 +1408,9 @@ function servingProjectsView(){
 }
 
 slide('routerIntro','Intelligence routing','vLLM Semantic Router','This open-source project gives applications one API and lets teams set rules for choosing a model.',routerIntroView,
-  'You can change the routing policy without changing the application’s API calls.',
+  'The semantic router picks a model per request. An MoE router picks experts per token inside a model.',
   'Simulated requests and example routing rules. Both models run locally in this example.',
-  'I help maintain vLLM Semantic Router. Imagine a team building an incident assistant. Its application sends both questions to the same OpenAI-compatible endpoint. Press 1 for the lookup and 2 for the diagnosis. Watch the task signal change while the API path stays fixed. The router checks signals against rules that the team configured. Both choices keep internal logs on local endpoints. These model assignments illustrate one policy. A team should test them on its own traffic. Where can the router get a task signal? Introduce the Decision 3.0 family.',[18,20,21])
+  'I help maintain vLLM Semantic Router. You can change the routing policy without changing the application’s API calls. Imagine a team building an incident assistant. Its application sends both questions to the same OpenAI-compatible endpoint. Press 1 for the lookup and 2 for the diagnosis. Watch the task signal change while the API path stays fixed. The router checks signals against rules that the team configured. Both choices keep internal logs on local endpoints. These model assignments illustrate one policy. A team should test them on its own traffic. Where can the router get a task signal? Introduce the Decision 3.0 family.',[18,20,21])
 function selectRouterExample(i){
   state.routerExample=i
   const hadFocus=main.querySelector('.router-intro .choices')?.contains(document.activeElement)
@@ -1549,8 +1738,10 @@ function choices(items,current,action){
   return '<div class="choices">'+items.map((t,i)=>'<button aria-pressed="'+(i===current)+'" onclick="'+action+'('+i+')">'+t+'</button>').join('')+'</div>'
 }
 function pick(i) {
+  const hadFocus=main.querySelector('.ff-select .choices')?.contains(document.activeElement)
   state.choice=i
   render()
+  if(hadFocus)main.querySelector('.ff-select .choices [aria-pressed=true]').focus({preventScroll:true})
 }
 const demoTasks = [
   {name:'Lookup', question:'Which service returned the first error?', model:'Compact'},
@@ -1558,6 +1749,7 @@ const demoTasks = [
 ]
 function animate(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+if(['architectures','gpuServing'].includes(currentKey()))return animateModel()
 if(currentKey()==='community')return animateCommunity()
 if(!window.Motion)return
 main.querySelectorAll('.seq').forEach((el,i)=>Motion.animate(el,{opacity:[0,1],y:[14,0]},{duration:.6,delay:i*.12}))
@@ -1590,6 +1782,7 @@ const emphasis={
   quote:['e','your ideas and thoughts”'],
   cover:['g','LLM Inference','Intelligence Routing'],
   story:['e','open source'], contribute:['e','open source'], intro:['g','inference'], nextToken:['g','inference'], 
+  architectures:['g','Dense','MoE'], gpuServing:['g','GPUs'],
   pipeline:['g','next token'], fragmentation:['g','GPU memory fragmentation'], replicaLoad:['c','one replica'], modelRouting:['c','Which model'],
   d3Intro:['c','Decision 3.0 (d3)'],
   feedback:['e','vLLM Semantic Router'],
@@ -1600,7 +1793,7 @@ function titleText(text,topic){
   const [,one,two]=emphasis[topic]
   const title=text.replace(one,'<span class="focus-word">'+one+'</span>')
   if(!two)return title
-  const style=topic==='cover'?'ember-text':'focus-word'
+  const style=(topic==='cover'||topic==='architectures')?'ember-text':'focus-word'
   return title.replace(two,'<span class="'+style+'">'+two+'</span>')
 }
 function sectionHeading(section){
@@ -1621,6 +1814,7 @@ function makeScene(host){
     const body=d.body()
     const heading=sectionHeading(d.section)+(d.key==='story'?'':'<h2>'+title+'</h2>')
     host.innerHTML=heading+(d.lede?'<aside>'+d.lede+'</aside>':'')+'<article>'+body+'</article><footer><span>'+d.take+'</span></footer><div class="foot">'+d.foot+'</div>'
+    if(d.key==='gpuServing')host.querySelector('footer span').textContent=servingModes[stage].takeaway
     if(d.key==='d3Intro')bindRecording(host,rescueDemo)
     else if(d.key==='community'&&host===main){
       host.querySelector('footer').insertAdjacentHTML('beforeend',`<div class="row sr-controls">
@@ -1629,7 +1823,7 @@ function makeScene(host){
       </div>`)
     }
     else if(isProject())projectControls(host)
-    else if(host.querySelector('.seq,.bar,.live-path'))host.querySelector('footer').insertAdjacentHTML('beforeend',btn(icon('replay')+'Replay','replay()','replay'))
+    else if(host.querySelector('.seq,.bar,.live-path,.ff-compare,.gpu-story'))host.querySelector('footer').insertAdjacentHTML('beforeend',btn(icon('replay')+'Replay','replay()','replay'))
   }
 }
 function render(){
@@ -1644,6 +1838,7 @@ function render(){
   $('#prev').disabled=!idx
   $('#next').disabled=idx===slides.length-1
   $('#next').setAttribute('aria-label',currentKey()==='intro'&&!stage?'Reveal answer':'Next')
+  if(currentKey()==='gpuServing'&&stage<servingModes.length-1)$('#next').setAttribute('aria-label',servingModes[stage].button)
   if(isProject()){
     $('#next').setAttribute('aria-label',projectAction())
     animateChallenges()
@@ -1662,12 +1857,28 @@ function go(i,initialStage=0,autoCases=false){
   render()
 }
 function replay(){
+  if(currentKey()==='gpuServing'){
+    if(stage===2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      stage=1
+      return selectServingMode(2)
+    }
+    return render()
+  }
   if(currentKey()==='d3Intro')return toggleRecording(true)
   if(isProject())return projectStep(projectIndex()*2+stage)
   stage=0;render()
 }
-function advance(){if(isProject()&&!stage)return projectStep(2*projectIndex()+1);if(currentKey()==='intro'&&!stage){stage++;render()}else go(idx+1)}
-function backSlide(){if(isProject()&&(stage||projectIndex()>0))return projectStep(2*projectIndex()+stage-1);if(currentKey()==='intro'&&stage>0){stage--;render()}else go(idx-1)}
+function advance(){
+  if(currentKey()==='gpuServing'&&stage<servingModes.length-1)return selectServingMode(stage+1)
+  if(isProject()&&!stage)return projectStep(2*projectIndex()+1)
+  if(currentKey()==='intro'&&!stage){stage++;render()}else go(idx+1)
+}
+function backSlide(){
+  if(currentKey()==='gpuServing'&&stage>0)return selectServingMode(stage-1)
+  if(isProject()&&projectIndex()===0&&!stage)return go(idx-1,servingModes.length-1)
+  if(isProject())return projectStep(2*projectIndex()+stage-1)
+  if(currentKey()==='intro'&&stage>0){stage--;render()}else go(idx-1)
+}
 function resize(){let t=$('#track');main.style.setProperty('--zoom',Math.min(t.clientWidth/1600,t.clientHeight/900))}
 function dialog(t,html,css=''){
   finishCommunity()
@@ -1721,10 +1932,15 @@ function overview(){
   active.scrollIntoView({block:'center'})
 }
 function help(){
-  const rows=[['←  →','Previous or next step'],['PgUp  PgDn','Navigate with a clicker'],['Home  End','First or last slide'],['R','Replay the slide'],['S','Show all statistics on slide 14'],['O  G','Overview or jump to slide'],['P  N','Presenter notes'],['F  B','Fullscreen or switch theme'],['T','Start or stop timer'],['1  2  3','Select a challenge, quote source or preset'],['Space','Play or pause a recording'],['Q','Enlarge contact codes on slides 14 and 15']]
+  const rows=[['←  →','Previous or next step'],['PgUp  PgDn','Navigate with a clicker'],['Home  End','First or last slide'],['R','Replay the slide'],['S','Show all GitHub statistics'],['O  G','Overview or jump to slide'],['P  N','Presenter notes'],['F  B','Fullscreen or switch theme'],['T','Start or stop timer'],['1  2  3','Choose a model view, example or source'],['Space','Play or pause a recording'],['Q','Enlarge codes on the final two slides']]
   dialog('Presenter controls','<div class="help-grid">'+rows.map(([k,t])=>'<div><kbd>'+k+'</kbd><span>'+t+'</span></div>').join('')+'</div><p>On a touch screen, swipe to navigate.</p>')
 }
 function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+function speakerNotes(){
+  if(isProject())return projectNotes()
+  const d=slides[idx]
+  return d.key==='gpuServing'?servingModes[stage].notes+'<br><br>'+d.notes:d.notes
+}
 function notes(){
   if(!win||win.closed)return
   const d=slides[idx], next=slides[idx+1]
@@ -1732,15 +1948,15 @@ function notes(){
   win.document.body.style.background=palette.backgroundColor
   win.document.body.style.color=palette.color
   const controls=`<div class="top"><strong>${pad(idx+1)} / ${slides.length} &nbsp; ${d.section}</strong><span id="clock"></span><button onclick="opener.toggleTime()">Timer</button></div>`
-  const cue=isProject()&&!stage?projectAction():currentKey()==='intro'&&!stage?'Reveal one possible answer':next?plain(next.title):'End of talk'
+  const cue=currentKey()==='gpuServing'&&stage<servingModes.length-1?servingModes[stage].button:isProject()&&!stage?projectAction():currentKey()==='intro'&&!stage?'Reveal one possible answer':next?plain(next.title):'End of talk'
   const actions=`<div class="actions"><button onclick="opener.backSlide()" ${idx?'':'disabled'}>Previous</button><button onclick="opener.replay()">Replay</button><button onclick="opener.advance()" ${next?'':'disabled'}>Next</button></div>`
-  win.document.body.innerHTML=controls+'<h1>'+plain(d.title)+'</h1><p>'+(isProject()?projectNotes():d.notes)+'</p><div class="next"><small>Up next</small>'+cue+'</div>'+d.sources.map(i=>'<a target="_blank" rel="noopener" href="'+refs[i][1]+'">'+refs[i][0]+'</a>').join('')+actions
+  win.document.body.innerHTML=controls+'<h1>'+plain(d.title)+'</h1><p>'+speakerNotes()+'</p><div class="next"><small>Up next</small>'+cue+'</div>'+d.sources.map(i=>'<a target="_blank" rel="noopener" href="'+refs[i][1]+'">'+refs[i][0]+'</a>').join('')+actions
   win.scrollTo(0,0)
   tick()
 }
 function present(){
   win=window.open('','inferenceNotes','width=840,height=800')
-  if(!win)return dialog('Speaker notes','<p>'+slides[idx].notes+'</p>')
+  if(!win)return dialog('Speaker notes','<p>'+speakerNotes()+'</p>')
   win.document.title='Presenter notes'
   win.document.head.innerHTML+='<style>body{font:23px/1.5 -apple-system,Arial;margin:0;padding:0 32px}h1{font-size:34px;line-height:1.18;margin:28px 0 20px}.top,.actions{display:flex;gap:16px;align-items:center;position:sticky;background:inherit;padding:16px 0}.top{top:0;border-bottom:1px solid #777;font-size:18px}.top span{margin-left:auto;font:22px Menlo,monospace}.actions{bottom:0;margin-top:24px}.actions button:last-child{margin-left:auto}button{font:500 18px -apple-system,Arial;padding:10px 20px;background:transparent;color:inherit;border-radius:8px;border:1px solid #777;cursor:pointer}button:disabled{opacity:.3}button:hover{border-color:currentColor}.next{margin:32px 0 20px;padding:18px 0;border-top:1px solid #777;font-weight:500}small{display:block;opacity:.75;text-transform:uppercase;font-size:15px;letter-spacing:.08em;margin-bottom:8px}a{font-size:17px;color:inherit;display:block;padding:4px 0}</style>'
   win.onkeydown=key
@@ -1786,7 +2002,8 @@ function key(e){
   if(currentKey()==='community')Object.assign(f,{'2':showGrowth,s:finishCommunity})
   if(['community','contacts'].includes(currentKey()))f.q=showProfiles
   if(currentKey()==='feedback')voices.forEach((_,i)=>f[i+1]=()=>showEvidence(i))
-  if(['intro','nextToken'].includes(currentKey()))Object.assign(f,{'1':()=>pick(0),'2':()=>pick(1)})
+  if(currentKey()==='gpuServing')servingModes.forEach((_,i)=>f[i+1]=()=>selectServingMode(i))
+  if(['intro','nextToken','architectures'].includes(currentKey()))Object.assign(f,{'1':()=>pick(0),'2':()=>pick(1)})
   if(f[k]){e.preventDefault();f[k]()}
 }
 let touch
