@@ -801,12 +801,17 @@ main[data-topic=feedback] .foot {display:none}
 .feedback-source .router-links a {font-size:clamp(17px,1.55vw,24px)}
 
 /* Closing social profiles. */
-.closing {flex-direction:column;align-items:stretch;gap:62px;padding:0 48px}
-.closing>div:first-child {display:grid;grid-template-columns:1fr auto;align-items:center}
-.closing .profiles {margin:0;justify-content:space-between;gap:36px}
-.closing .profiles img {width:392px;height:392px}
-.closing .byline {grid-row:2;font-size:37px;font-weight:500;letter-spacing:-.02em;color:var(--text);margin-top:4px}
-.closing .ask-aayush {grid-area:1/2;align-self:center;font-size:40px;color:var(--text);margin:16px 0 0;letter-spacing:-.02em}
+.closing {display:grid;grid-template-columns:312px 312px 672px;grid-template-rows:1fr auto;column-gap:64px;margin:auto 14px}
+.closing>div:first-child {grid-column:1/3;align-self:center}
+.closing .byline {font-size:37px;font-weight:500;letter-spacing:-.02em;color:var(--text);margin-top:4px}
+.closing .ask-aayush {font-size:34px;color:var(--text);margin:30px 0 0;letter-spacing:-.02em}
+.closing .profiles {display:contents}
+.closing .profiles img {width:312px;height:312px}
+.closing .profiles .podcast-link {grid-area:1/3/3/4;grid-template-columns:1fr 312px;align-items:center;gap:32px}
+.closing .profiles .episode-cover {grid-area:1/1/2/3;width:672px;height:378px;object-fit:contain}
+.closing .podcast-link strong {grid-area:2/1;line-height:1.3}
+.closing .watch-episode {display:block;margin-top:12px;font-size:26px;font-weight:500;color:var(--e);letter-spacing:-.015em}
+.contact-dialog :is(.episode-cover,.watch-episode) {display:none}
 /* GitHub milestones */
 .sr-community {display:grid;grid-template-columns:840px 1fr;gap:96px;align-items:stretch}
 .sr-community .label {font:500 21px/1.35 var(--m);letter-spacing:.055em;color:var(--text);margin:0;text-align:left;padding-bottom:16px;border-bottom:1px solid var(--border)}
@@ -1666,8 +1671,9 @@ const profiles=`<div class="profiles">
     <strong>X</strong>
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3gAAAN4AQAAAAC5FXfjAAADF0lEQVR42u3dQW4bMQwFULLo/a/MLIoEmhElTaZFgQDPqziW/QBr80GJdFb818ev4PF4PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB6Px+PxeDwej8fj/c3j9/gkuxX1+VJNC+r63tp+gv3j8Xg8Ho/H493y5y0rjom0rlm0fXX/CfaPx+PxeDwejzfnzzZVZlfSzPWCXGRR+8fj8Xg8Ho8nfz5fOmbOvB67+z55PB6Px+PxeP88f46B808WzSGUpu+Tx+PxeDwej/cqf9Y2eeZp2f4l+8fj8Xg8Ho8nfx5b4GOqcOZ0BfT4CfaPx+PxeDwej3fLn3U6dj9G07J/PB6Px+PxeLzdI48zPGvd0p7X/LkfEGr/eDwej8fj8Xj7/qOaQuacRccupOySZ5o/z+PxeDwej8c79R/llB5XVz3H4mdc/25LoPaPx+PxeDweL5y/Ly58tqkyu/nzsWhNSvmTx+PxeDwej/cgf+ZpBH1OT29pM93/5PF4PB6Px+N9p/+oHhy+x4MRoO5/8ng8Ho/H4/E2+XPV8L6asHTLqGN2Vf/k8Xg8Ho/H48WD/qPsbnjW9pJnXFduCqf2j8fj8Xg8Hi/UP7edR/PkpVqvDPc/eTwej8fj8Xhv589vImisB863rUn2j8fj8Xg8Ho8XEav5n7cOo1wcps+n8HPN0/k7j8fj8Xg8Hu/J/c+5hz2nXz6q6eZnXP/v/iePx+PxeDwe72H9M6PpRWpP4aOrl9aiamr/eDwej8fj8cL9z+Oi7jA9uzuf7WhQ+ZPH4/F4PB6PF139MxeT5L9qnmPObAuhuf3xd/vH4/F4PB6PJ3/Gtl1oPkNvm+Lnt5v/yePxeDwej8d73X80T1tqpza1tVD3P3k8Ho/H4/F4+/wZ6yugtbj5mYvCqflLPB6Px+PxeLx3+fNFKHX+zuPxeDwej8f71vz56Oqc8xXQXLy3uoYm+8fj8Xg8Ho8nf8apBT63P7jZtr1nV/y0fzwej8fj8Xhh/qfvk8fj8Xg8Ho/H4/F4PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB7vJ3kf2mi4BXht2PQAAAAASUVORK5CYII=" alt="Scan to open Aayush’s X profile">
   </a>
-  <a href="https://www.youtube.com/watch?v=bmo4E-xN220&amp;list=PLbMP1JcGBmSHxp4-lubU5WYmJ9YgAQcf3&amp;index=2" target="_blank" rel="noopener noreferrer">
-    <strong>vLLM podcast</strong>
+  <a href="https://www.youtube.com/watch?v=bmo4E-xN220&amp;list=PLbMP1JcGBmSHxp4-lubU5WYmJ9YgAQcf3&amp;index=2" target="_blank" rel="noopener noreferrer" class="podcast-link">
+    <strong>vLLM podcast<span class="watch-episode">Watch on YouTube ↗</span></strong>
+    <img class="episode-cover" src="assets/inference-podcast.jpg" width="1280" height="720" alt="vLLM Office Hours #60 with Red Hat, featuring the Tenstorrent plugin and a Semantic Router v0.4 demo">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABJgAAASYAQAAAAB0L0odAAAE/0lEQVR42u3dMZbjIBAFQO5/aTbYZFf0b2QLzzgoBfM8NhKl8L9uYMzvuwYTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTE9M3mUZ1/fvT3w+vji8/lHcxMTExMTExMTExMTExnTJd49//c5SsC2Idn25J3zAxMTExMTExMTExMTEdMa3Tr5Olidcb02ukl2RiYmJiYmJiYmJiYmL6qKn86RIpy3/X2iETExMTExMTExMTExPT75qaKS9zb8uTTExMTExMTExMTExMTD9gSsq1H7T8vvFtuUxMTExMTExMTExMTEynTOu1hsznf8tZmJiYmJiYmJiYmJiYmE6Z0jXCzp7XZy0RdOZNYbrpmJiYmJiYmJiYmJiYmJ6Z0iq+skxYxsXyp9Ge2cDExMTExMTExMTExMR03DSrI/SaATNs+tlkzpE3kWFiYmJiYmJiYmJiYmI6bkr3NOI7w/qoycTExMTExMTExMTExHTWFKNgnqmpRK6Bc7YnsjMxMTExMTExMTExMTE9N/Xtnk16XAuNibV9cyYmJiYmJiYmJiYmJqbnpvWGVDJcx5efR9jEs7mLiYmJiYmJiYmJiYmJ6blpWylcn9j0ia7jU3Dd5GAmJiYmJiYmJiYmJiamF03pahxlSbIpIs58IjsTExMTExMTExMTExPTKVOZLddG0hm6SPvAmV6PiYmJiYmJiYmJiYmJ6bhp5t1eLgPm7vz1dfwMSwGL6ZiYmJiYmJiYmJiYmJiemZJmWzvsR5ZPK9MmExMTExMTExMTExMT0xHTmjDLb5rHbelldmViYmJiYmJiYmJiYmI6blqrfc3mL6mv9L13YGJiYmJiYmJiYmJiYjpomrmnc51yVOcujN056+UrMTExMTExMTExMTExMX3INHfL/7ado+U7NKsNmZiYmJiYmJiYmJiYmE6ZUg4sc+PMe8E0gssTShkTExMTExMTExMTExPTQ9PNguLKGnnXzr6RdPUxMTExMTExMTExMTExPTeVmr6I2ATRnnu3Z5SJiYmJiYmJiYmJiYnpLVPqH30jUjZfjnYLGCYmJiYmJiYmJiYmJqbnphH2c0nLAvvqYB9Nx6vnBDIxMTExMTExMTExMTHdNs1qUd+aPNOivu0rNUVKJiYmJiYmJiYmJiYmprOmIgRma/+3XElYNpgyMTExMTExMTExMTExfcI0wlENzTK/piQ580F9d2uKTExMTExMTExMTExMTK+bmplm6BBtkmTqLmViYmJiYmJiYmJiYmL6tKmpJjbD+kbSlyqLTExMTExMTExMTExMTA9NMQTu1greCZZpWSATExMTExMTExMTExPTcVPKhGuGnO3OL7M916HRMDExMTExMTExMTExMZ0ypbSZqoDl3DM0nq7oOuIyMTExMTExMTExMTExnTCtc5egkU9luPOckU/mY2JiYmJiYmJiYmJiYvqcKQXI8vMIx+/1pUQmJiYmJiYmJiYmJiamHzCNsRnZVyJTQ+rdnlEmJiYmJiYmJiYmJiam103lN5eSYeoBHWF3mPIhcVImJiYmJiYmJiYmJiamx6YyE6YK4tydrV5ySz0TExMTExMTExMTExPTQdOXXExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTL99/QEcZhehewYBEwAAAABJRU5ErkJggg==" alt="Watch the vLLM podcast on YouTube">
   </a>
 </div>`
@@ -1869,7 +1875,7 @@ slide('lfLeaders','Open source','Who contributes the most to vLLM?',
   'Yeh poore vLLM project ka data hai. Semantic Router uska ek hissa hai. LFX ne har organization ke contributors ki activities count ki hain. Ek contributor kai activities kar sakta hai. Red Hat pehle number par hai. Top ten milkar lagbhag 52% contributions karte hain. The last row is the Hong Kong University of Science and Technology (Guangzhou), which LFX includes on the companies leaderboard. The figures are a snapshot for the dates shown. Use R to replay the chart.',[38])
 
 bare('contacts','Follow me','Aayush Saini',
-  'Thank the audience and invite questions. The first two QR codes open LinkedIn and X. Invite anyone who wants to learn more about vLLM to scan the third code for the podcast on YouTube. Leave all three on screen during questions.')
+  'Thank the audience and invite questions. The first two QR codes open LinkedIn and X. Click the thumbnail or invite the audience to scan the third code to watch the Tenstorrent plugin and Semantic Router demo on YouTube. Press Q to enlarge all three QR codes. Leave all three on screen during questions.')
 function contactSlide(title,name){
   return `<div class="cover closing"><div>
     <h1>${title}</h1><p class="byline">${name}</p>
