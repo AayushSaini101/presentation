@@ -801,10 +801,12 @@ main[data-topic=feedback] .foot {display:none}
 .feedback-source .router-links a {font-size:clamp(17px,1.55vw,24px)}
 
 /* Closing social profiles. */
-.closing .profiles {margin:0;gap:76px}
-.closing .profiles img {width:364px;height:364px}
-.closing .byline {font-size:37px;font-weight:500;letter-spacing:-.02em;color:var(--text);margin-top:14px}
-.closing .ask-aayush {font-size:32px;color:var(--text);margin-top:64px;letter-spacing:-.02em}
+.closing {flex-direction:column;align-items:stretch;gap:62px;padding:0 48px}
+.closing>div:first-child {display:grid;grid-template-columns:1fr auto;align-items:center}
+.closing .profiles {margin:0;justify-content:space-between;gap:36px}
+.closing .profiles img {width:392px;height:392px}
+.closing .byline {grid-row:2;font-size:37px;font-weight:500;letter-spacing:-.02em;color:var(--text);margin-top:4px}
+.closing .ask-aayush {grid-area:1/2;align-self:center;font-size:40px;color:var(--text);margin:16px 0 0;letter-spacing:-.02em}
 /* GitHub milestones */
 .sr-community {display:grid;grid-template-columns:840px 1fr;gap:96px;align-items:stretch}
 .sr-community .label {font:500 21px/1.35 var(--m);letter-spacing:.055em;color:var(--text);margin:0;text-align:left;padding-bottom:16px;border-bottom:1px solid var(--border)}
@@ -837,10 +839,17 @@ main[data-topic=community] footer b {color:var(--e)}
 .milestones>div {border-top:1px solid var(--line);padding:20px 0}
 .milestones strong {color:var(--g)}
 .milestones p {font-size:24px;margin-top:8px}
-.contact-dialog {--accent:var(--e);width:min(92vw,1250px);background:var(--bg)}
+.contact-dialog {--accent:var(--e);width:min(96vw,1780px);background:var(--bg)}
+.contact-dialog::backdrop {background:var(--bg)}
 .contact-dialog .modal-top {background:var(--bg)}
-.contact-dialog .profiles {margin:25px 0;justify-content:center;gap:8vw}
-.contact-dialog .profiles img {width:min(32vw,53vh);height:auto}
+.contact-dialog .profiles {margin:20px 0;justify-content:space-evenly;gap:2vw}
+.contact-dialog .profiles img {width:min(28vw,51vh,520px);height:auto}
+.contact-dialog .profiles strong {font-size:clamp(18px,2.6vw,32px)}
+@media(max-width:620px){
+  .contact-dialog .profiles {flex-direction:column;gap:22px}
+  .contact-dialog .profiles img {width:min(63vw,42vh)}
+  .contact-dialog .profiles a {gap:8px}
+}
 /* Feed-forward paths and the two-GPU deployment */
 .ff-select {display:flex;align-items:center;justify-content:space-between}
 .ff-select p {font-size:28px;line-height:1.38}
@@ -884,6 +893,49 @@ main[data-topic=community] footer b {color:var(--e)}
 .assignment-track i {display:block;height:100%;background:var(--g);border-radius:4px;transform-origin:left}
 .gpu-story:has(.choices button:last-child[aria-pressed=true]) .assignment-track i {background:var(--e)}
 .gpu-story:has(.choices button:last-child[aria-pressed=true]) .expert-total strong {color:var(--e)}
+/* Closing project directory and contribution ranking */
+.eco-engine {color:var(--fg);text-underline-offset:6px;text-decoration-color:var(--border)}
+.ecosystem-list {display:grid;grid-template-columns:1fr 1fr;gap:82px}
+.ecosystem-list .label {font:500 21px/1.35 var(--m);color:var(--muted);margin:0;padding-bottom:14px}
+.eco-project {padding:16px 0 17px;border-top:1px solid var(--line)}
+.eco-project a {font:600 32px/1.2 var(--s);letter-spacing:-.026em;color:var(--g);text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.ecosystem-list section:nth-child(2) a {color:var(--c)}
+.eco-project a:is(:hover,:focus-visible),.repo-links a:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:5px}
+.eco-project svg,.repo-links svg {width:22px;height:22px;transform:rotate(-45deg);flex:none}
+.eco-project p {font-size:25px;line-height:1.3;margin-top:6px;color:var(--text)}
+.repo-toggle {display:inline-flex;gap:14px;align-items:center;background:none;border:none;font:600 26px/1.3 var(--s);letter-spacing:-.01em;color:var(--e);padding:0}
+.repo-toggle svg {width:26px;height:26px}
+.repo-toggle:hover {color:var(--fg);background:none}
+dialog.repo-dialog {width:min(1360px,94vw);--accent:var(--e)}
+.repo-dialog .choices {margin-bottom:12px;background:var(--bg)}
+.repo-dialog .choices button {font-size:clamp(16px,1.48vw,23px);padding:10px 6px}
+.repo-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 46px;min-height:min(480px,53vh)}
+.repo-links a {display:flex;align-items:center;gap:12px;justify-content:space-between;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font:500 clamp(17px,1.52vw,24px)/1.3 var(--m);letter-spacing:-.02em;min-height:42px;padding:5px 0;overflow-wrap:anywhere}
+.repo-links a svg {color:var(--e)}
+.repo-links small {color:var(--c);font:500 clamp(15px,1.3vw,20px) var(--s);margin-left:auto}
+.repo-tail {display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;margin-top:20px;color:var(--muted);font-size:clamp(16px,1.3vw,20px)}
+.repo-tail .router-links {margin:0;gap:24px}
+.repo-tail .router-links a {font-size:clamp(17px,1.35vw,22px)}
+@media(max-width:1000px){
+  .repo-links{grid-template-columns:1fr;min-height:0}
+  .repo-filters .choices {display:grid;grid-template-columns:1fr 1fr}
+  .repo-filters .choices button {white-space:normal}
+}
+.lf-leaders {border-collapse:collapse;table-layout:fixed;width:100%;font-size:27px;line-height:1.15;color:var(--fg)}
+.lf-leaders th,.lf-leaders td {padding:0;text-align:left;border:0;vertical-align:middle}
+.lf-leaders thead th {font:500 20px/1.35 var(--m);text-transform:uppercase;color:var(--muted);letter-spacing:.06em;height:47px;border-bottom:1px solid var(--border)}
+.lf-leaders tbody tr {height:46px}
+.lf-leaders tbody th {font:500 27px/1.2 var(--s);color:var(--fg);letter-spacing:-.016em}
+.lf-leaders tbody td {font:500 26px/1.2 var(--m);letter-spacing:-.02em}
+.lf-leaders tbody td:first-child {font-size:21px;color:var(--muted)}
+.lf-leaders tbody td:last-child {font-weight:400;color:var(--text);font-size:24px}
+.lf-leaders tr>:is(:last-child,:nth-last-child(2)) {text-align:right}
+.lf-track {height:19px;background:var(--track);overflow:hidden;border-radius:3px}
+.lf-track i {display:block;height:100%;background:var(--g);border-radius:3px;transform-origin:left}
+.lf-leaders tbody tr:first-child .lf-track i {background:var(--e)}
+.lf-leaders tbody tr:first-child :is(th,td:nth-child(4)) {color:var(--e)}
+main[data-topic=lfLeaders] .foot a {color:var(--muted);text-underline-offset:4px}
+main[data-topic=lfLeaders] .foot a:hover {color:var(--fg)}
 </style>
 <style>
 /* IBM Plex font license in assets/inference-fonts/OFL.txt */
@@ -935,7 +987,10 @@ const refs=[
 ['Mistral AI, Mixtral of experts','https://mistral.ai/news/mixtral-of-experts/'],
 ['Jiang et al., Mixtral of Experts','https://arxiv.org/abs/2401.04088'],
 ['vLLM, parallelism and scaling','https://docs.vllm.ai/en/latest/serving/parallelism_scaling/'],
-['vLLM, expert parallel deployment and load balancing','https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/']]
+['vLLM, expert parallel deployment and load balancing','https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/'],
+['vLLM ecosystem','https://vllm.ai/'],
+['LFX Insights, vLLM contributors and companies','https://insights.linuxfoundation.org/project/vllm/contributors?auth=success&timeRange=past365days&start=2025-12-20&end=2026-12-20'],
+['vLLM repositories on GitHub','https://github.com/orgs/vllm-project/repositories']]
 const label=t=>'<div class="label">'+t+'</div>', row=t=>'<div class="row">'+t+'</div>',panel=(t,x)=>'<div class="panel">'+label(t)+x+'</div>'
 const btn=(t,f,k='')=>'<button class="'+k+'" onclick="'+f+'">'+t+'</button>'
 const fmt=x=>x.toLocaleString('en-US'),bar=(k,w,l=0)=>'<div class="bar '+k+'" style="width:'+w+'%;left:'+l+'%"></div>'
@@ -1611,6 +1666,10 @@ const profiles=`<div class="profiles">
     <strong>X</strong>
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3gAAAN4AQAAAAC5FXfjAAADF0lEQVR42u3dQW4bMQwFULLo/a/MLIoEmhElTaZFgQDPqziW/QBr80GJdFb818ev4PF4PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB6Px+PxeDwej8fj/c3j9/gkuxX1+VJNC+r63tp+gv3j8Xg8Ho/H493y5y0rjom0rlm0fXX/CfaPx+PxeDwejzfnzzZVZlfSzPWCXGRR+8fj8Xg8Ho8nfz5fOmbOvB67+z55PB6Px+PxeP88f46B808WzSGUpu+Tx+PxeDwej/cqf9Y2eeZp2f4l+8fj8Xg8Ho8nfx5b4GOqcOZ0BfT4CfaPx+PxeDwej3fLn3U6dj9G07J/PB6Px+PxeLzdI48zPGvd0p7X/LkfEGr/eDwej8fj8Xj7/qOaQuacRccupOySZ5o/z+PxeDwej8c79R/llB5XVz3H4mdc/25LoPaPx+PxeDweL5y/Ly58tqkyu/nzsWhNSvmTx+PxeDwej/cgf+ZpBH1OT29pM93/5PF4PB6Px+N9p/+oHhy+x4MRoO5/8ng8Ho/H4/E2+XPV8L6asHTLqGN2Vf/k8Xg8Ho/H48WD/qPsbnjW9pJnXFduCqf2j8fj8Xg8Hi/UP7edR/PkpVqvDPc/eTwej8fj8Xhv589vImisB863rUn2j8fj8Xg8Ho8XEav5n7cOo1wcps+n8HPN0/k7j8fj8Xg8Hu/J/c+5hz2nXz6q6eZnXP/v/iePx+PxeDwe72H9M6PpRWpP4aOrl9aiamr/eDwej8fj8cL9z+Oi7jA9uzuf7WhQ+ZPH4/F4PB6PF139MxeT5L9qnmPObAuhuf3xd/vH4/F4PB6PJ3/Gtl1oPkNvm+Lnt5v/yePxeDwej8d73X80T1tqpza1tVD3P3k8Ho/H4/F4+/wZ6yugtbj5mYvCqflLPB6Px+PxeLx3+fNFKHX+zuPxeDwej8f71vz56Oqc8xXQXLy3uoYm+8fj8Xg8Ho8nf8apBT63P7jZtr1nV/y0fzwej8fj8Xhh/qfvk8fj8Xg8Ho/H4/F4PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB7vJ3kf2mi4BXht2PQAAAAASUVORK5CYII=" alt="Scan to open Aayush’s X profile">
   </a>
+  <a href="https://www.youtube.com/watch?v=bmo4E-xN220&amp;list=PLbMP1JcGBmSHxp4-lubU5WYmJ9YgAQcf3&amp;index=2" target="_blank" rel="noopener noreferrer">
+    <strong>vLLM podcast</strong>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABJgAAASYAQAAAAB0L0odAAAE/0lEQVR42u3dMZbjIBAFQO5/aTbYZFf0b2QLzzgoBfM8NhKl8L9uYMzvuwYTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTE9M3mUZ1/fvT3w+vji8/lHcxMTExMTExMTExMTExnTJd49//c5SsC2Idn25J3zAxMTExMTExMTExMTEdMa3Tr5Olidcb02ukl2RiYmJiYmJiYmJiYmL6qKn86RIpy3/X2iETExMTExMTExMTExPT75qaKS9zb8uTTExMTExMTExMTExMTD9gSsq1H7T8vvFtuUxMTExMTExMTExMTEynTOu1hsznf8tZmJiYmJiYmJiYmJiYmE6Z0jXCzp7XZy0RdOZNYbrpmJiYmJiYmJiYmJiYmJ6Z0iq+skxYxsXyp9Ge2cDExMTExMTExMTExMR03DSrI/SaATNs+tlkzpE3kWFiYmJiYmJiYmJiYmI6bkr3NOI7w/qoycTExMTExMTExMTExHTWFKNgnqmpRK6Bc7YnsjMxMTExMTExMTExMTE9N/Xtnk16XAuNibV9cyYmJiYmJiYmJiYmJqbnpvWGVDJcx5efR9jEs7mLiYmJiYmJiYmJiYmJ6blpWylcn9j0ia7jU3Dd5GAmJiYmJiYmJiYmJiamF03pahxlSbIpIs58IjsTExMTExMTExMTExPTKVOZLddG0hm6SPvAmV6PiYmJiYmJiYmJiYmJ6bhp5t1eLgPm7vz1dfwMSwGL6ZiYmJiYmJiYmJiYmJiemZJmWzvsR5ZPK9MmExMTExMTExMTExMT0xHTmjDLb5rHbelldmViYmJiYmJiYmJiYmI6blqrfc3mL6mv9L13YGJiYmJiYmJiYmJiYjpomrmnc51yVOcujN056+UrMTExMTExMTExMTExMX3INHfL/7ado+U7NKsNmZiYmJiYmJiYmJiYmE6ZUg4sc+PMe8E0gssTShkTExMTExMTExMTExPTQ9PNguLKGnnXzr6RdPUxMTExMTExMTExMTExPTeVmr6I2ATRnnu3Z5SJiYmJiYmJiYmJiYnpLVPqH30jUjZfjnYLGCYmJiYmJiYmJiYmJqbnphH2c0nLAvvqYB9Nx6vnBDIxMTExMTExMTExMTHdNs1qUd+aPNOivu0rNUVKJiYmJiYmJiYmJiYmprOmIgRma/+3XElYNpgyMTExMTExMTExMTExfcI0wlENzTK/piQ580F9d2uKTExMTExMTExMTExMTK+bmplm6BBtkmTqLmViYmJiYmJiYmJiYmL6tKmpJjbD+kbSlyqLTExMTExMTExMTExMTA9NMQTu1greCZZpWSATExMTExMTExMTExPTcVPKhGuGnO3OL7M916HRMDExMTExMTExMTExMZ0ypbSZqoDl3DM0nq7oOuIyMTExMTExMTExMTExnTCtc5egkU9luPOckU/mY2JiYmJiYmJiYmJiYvqcKQXI8vMIx+/1pUQmJiYmJiYmJiYmJiamHzCNsRnZVyJTQ+rdnlEmJiYmJiYmJiYmJiam103lN5eSYeoBHWF3mPIhcVImJiYmJiYmJiYmJiamx6YyE6YK4tydrV5ySz0TExMTExMTExMTExPTQdOXXExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTL99/QEcZhehewYBEwAAAABJRU5ErkJggg==" alt="Watch the vLLM podcast on YouTube">
+  </a>
 </div>`
 // Historical GitHub figures. The dates are shared by the chart and its source panel.
 const milestones=[
@@ -1725,8 +1784,92 @@ slide('community','Project growth','vLLM Semantic Router on GitHub','',community
   'GitHub stars grew by <b>31%</b> from July to November 2026.',
   'Project milestones through 28 November 2026.',
   'The repository went from 800 stars in September 2025 to 5,000 in July 2026 and 6,553 in November. That last increase was 1,553 stars, or about 31%. The project reported 150+ contributors in July and 300+ in November, with 3,172 pull requests merged by 28 November. Press S to show all figures, R to replay or 2 for the dated sources.',[18,30,31,32])
+// vLLM's featured ecosystem and LFX's repository scope are separate lists.
+const featuredTools=[
+  ['Models and evaluation',[
+    ['vLLM Omni','vllm-omni','Run models that work with text, images, audio or video.'],
+    ['LLM Compressor','llm-compressor','Quantize weights to reduce model memory use.'],
+    ['Speculators','speculators','Train draft models for speculative decoding.'],
+    ['GuideLLM','guidellm','Measure latency and throughput under load.']
+  ]],
+  ['Deployment and routing',[
+    ['Production Stack','production-stack','Deploy and scale vLLM on Kubernetes.'],
+    ['Semantic Router','semantic-router','Choose a model for each request.'],
+    ['AIBrix','aibrix','Manage GPU capacity and scale inference services.'],
+    ['vLLM Playground','micytao/vllm-playground','Test a running vLLM server in a browser.']
+  ]]
+]
+const repositoryGroups=[
+  ['Models and serving','vllm vllm-omni vllm-gr semantic-router router production-stack aibrix agentic-api afd-plugin bart-plugin dllm-plugin speculators vime zero-mismatch-rl smg-project/llm-multimodal vvm'.split(' ')],
+  ['Hardware','torch-spyre/sendnn-inference tpu-inference vllm-ascend vllm-gaudi vllm-jax vllm-metal vllm-neuron vllm-omni-torchtpu vllm-openvino vllm-sail vllm-torchtpu vllm-xpu-kernels vllm-nccl'.split(' ')],
+  ['Kernels and libraries','compressed-tensors DeepEP DeepGEMM DeepSelect flash-attention FlashKDA FlashMLA humming llm-compressor MSA rust-pcre2 tml-fa4 vllm-bnb-plugin vllm-gguf-plugin lm-evaluation-harness'.split(' ')],
+  ['Tools and community','ci-infra guidellm media-kit perf-dashboard perf-eval recipes rfcs vllm-bench vllm-daily vllm-dashboard vllm-docs vLLM-in-PyTorch-Conference-2025 vllm-project.github.io vllm-project.github.io-static vllm-skills vmon'.split(' ')]
+]
+const archivedRepos=new Set(["dllm-plugin", "vllm-bench", "vllm-nccl", "vllm-project.github.io-static"])
+const repositoryCount=repositoryGroups.reduce((total,group)=>total+group[1].length,0)
+const repoURL=name=>'https://github.com/'+(name.includes('/')?name:'vllm-project/'+name)
+function ecosystemView(){
+  return `<div class="ecosystem-list">${featuredTools.map(([category,entries])=>`
+    <section><h3 class="label">${category}</h3>
+      ${entries.map(([name,repo,detail])=>`<div class="eco-project">
+        <a href="${repoURL(repo)}" target="_blank" rel="noopener noreferrer">${name}${icon('right')}</a>
+        <p>${detail}</p></div>`).join('')}
+    </section>`).join('')}</div>`
+}
+slide('ecosystem','Open source','Which vLLM project fits your task?',
+  `The <a class="eco-engine" href="${repoURL('vllm')}" target="_blank" rel="noopener noreferrer">vLLM engine</a> serves models. These eight projects help you prepare, test and deploy them.`,ecosystemView,
+  '',
+  'The vLLM website features these projects. The directory covers all 60 repositories in LFX Insights, including four archives.',
+  'Apne use case se shuru karo. Agar model ki memory kam karni hai toh LLM Compressor dekho. Serving ki speed test karni hai toh GuideLLM. Production Stack replicas ko manage karta hai aur Semantic Router request ke liye model choose karta hai. Press 1 to browse all repositories in the LFX snapshot. Use 1 to 4 for categories and Escape to return. The directory includes two repositories outside the vllm-project organization. Playground appears on the vLLM website and has its own repository outside that directory.',[37,38,39])
+function openDirectory(){
+  dialog('vLLM repositories in LFX Insights',`<div class="repo-filters">${choices(repositoryGroups.map(([name])=>name),0,'directoryGroup')}</div>
+    <div class="repo-links" aria-live="polite"></div>
+    <div class="repo-tail"><span>${repositoryCount} repositories including ${archivedRepos.size} archives · 20 Dec 2026</span>
+    <div class="router-links">${sourceLink(38,'LFX Insights')}${sourceLink(39,'GitHub')}</div></div>`,'repo-dialog')
+  directoryGroup(0)
+}
+function directoryGroup(i){
+  const controls=modal.querySelectorAll('.repo-filters button')
+  controls.forEach((button,j)=>button.setAttribute('aria-pressed',i===j))
+  const names=repositoryGroups[i][1]
+  const list=modal.querySelector('.repo-links')
+  list.innerHTML=names.map(repo=>`<a href="${repoURL(repo)}" target="_blank" rel="noopener noreferrer">
+    <span>${repo}</span>${archivedRepos.has(repo)?'<small>Archived</small>':''}${icon('right')}</a>`).join('')
+  modal.scrollTop=0
+}
+
+// LFX Insights company leaderboard, all repositories, 20 Dec 2025 through 20 Dec 2026.
+// All activity types, collaborations off. The company list also includes a university.
+const lfxLeaders=[
+  ["Red Hat", 55283, 10.91, "Red Hat"],
+  ["Inferact.ai", 43871, 8.66, "Inferact.ai"],
+  ["AMD", 38393, 7.58, "Advanced Micro Devices, Inc."],
+  ["Huawei", 26307, 5.19, "huawei"],
+  ["Intel", 21534, 4.25, "Intel Corporation"],
+  ["Google", 18707, 3.69, "Google"],
+  ["DaoCloud", 16288, 3.21, "DaoCloud Network Technology Co., Ltd."],
+  ["IBM", 15959, 3.15, "IBM"],
+  ["JiusiServe", 13755, 2.71, "JiusiServe"],
+  ["HKUST (Guangzhou)", 13468, 2.66, "The Hong Kong University of Science and Technology (Guangzhou)"]
+]
+function leadersView(){
+  return `<table class="lf-leaders" aria-label="Top ten organizations by contribution activity across vLLM repositories">
+    <colgroup><col style="width:92px"><col style="width:350px"><col><col style="width:244px"><col style="width:152px"></colgroup>
+    <thead><tr><th scope="col">Rank</th><th scope="col" colspan="2">Organization</th><th scope="col">Contributions</th><th scope="col">Share</th></tr></thead>
+    <tbody>${lfxLeaders.map(([name,count,share,fullName],i)=>`<tr>
+      <td>${pad(i+1)}</td><th scope="row" aria-label="${fullName}">${name}</th>
+      <td aria-hidden="true"><div class="lf-track"><i style="width:${count/lfxLeaders[0][1]*100}%"></i></div></td>
+      <td>${fmt(count)}</td><td>${share.toFixed(2)}%</td></tr>`).join('')}</tbody>
+  </table>`
+}
+slide('lfLeaders','Open source','Who contributes the most to vLLM?',
+  'LFX Insights ranked organizations by contribution activity from 20 Dec 2025 to 20 Dec 2026.',leadersView,
+  `The top 10 accounted for <b class="mint-text">${fmt(lfxLeaders.reduce((n,row)=>n+row[1],0))} contributions</b>, about <b class="mint-text">52%</b> of the total.`,
+  `<a href="${refs[38][1]}" target="_blank" rel="noopener noreferrer">LFX Insights, vLLM companies leaderboard</a> · All repositories, including archives. LFX excludes collaborations in this view.`,
+  'Yeh poore vLLM project ka data hai. Semantic Router uska ek hissa hai. LFX ne har organization ke contributors ki activities count ki hain. Ek contributor kai activities kar sakta hai. Red Hat pehle number par hai. Top ten milkar lagbhag 52% contributions karte hain. The last row is the Hong Kong University of Science and Technology (Guangzhou), which LFX includes on the companies leaderboard. The figures are a snapshot for the dates shown. Use R to replay the chart.',[38])
+
 bare('contacts','Follow me','Aayush Saini',
-  'Thank the audience and invite questions. Both QR codes link directly to my profiles. Leave them on screen so the audience can scan them.')
+  'Thank the audience and invite questions. The first two QR codes open LinkedIn and X. Invite anyone who wants to learn more about vLLM to scan the third code for the podcast on YouTube. Leave all three on screen during questions.')
 function contactSlide(title,name){
   return `<div class="cover closing"><div>
     <h1>${title}</h1><p class="byline">${name}</p>
@@ -1751,6 +1894,14 @@ function animate(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
 if(['architectures','gpuServing'].includes(currentKey()))return animateModel()
 if(currentKey()==='community')return animateCommunity()
+if(currentKey()==='lfLeaders'){
+  main.querySelectorAll('.lf-track i').forEach((bar,i)=>{
+    bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{
+      delay:100*i,duration:540,easing:'cubic-bezier(.22,.74,.25,1)',fill:'backwards'
+    })
+  })
+  return
+}
 if(!window.Motion)return
 main.querySelectorAll('.seq').forEach((el,i)=>Motion.animate(el,{opacity:[0,1],y:[14,0]},{duration:.6,delay:i*.12}))
 main.querySelectorAll('.bar').forEach((el,i)=>Motion.animate(el,{scaleX:[0,1]},{duration:.45,delay:i*.08}))
@@ -1787,6 +1938,7 @@ const emphasis={
   d3Intro:['c','Decision 3.0 (d3)'],
   feedback:['e','vLLM Semantic Router'],
   routerIntro:['c','Semantic Router'], community:['e','vLLM Semantic Router'],
+  ecosystem:['e','vLLM project'], lfLeaders:['e','vLLM'],
   contacts:['e','me']
 }
 function titleText(text,topic){
@@ -1814,6 +1966,7 @@ function makeScene(host){
     const body=d.body()
     const heading=sectionHeading(d.section)+(d.key==='story'?'':'<h2>'+title+'</h2>')
     host.innerHTML=heading+(d.lede?'<aside>'+d.lede+'</aside>':'')+'<article>'+body+'</article><footer><span>'+d.take+'</span></footer><div class="foot">'+d.foot+'</div>'
+    if(d.key==='ecosystem')host.querySelector('footer span').innerHTML=btn('Browse '+repositoryCount+' repositories'+icon('right'),'openDirectory()','repo-toggle')
     if(d.key==='gpuServing')host.querySelector('footer span').textContent=servingModes[stage].takeaway
     if(d.key==='d3Intro')bindRecording(host,rescueDemo)
     else if(d.key==='community'&&host===main){
@@ -1823,7 +1976,7 @@ function makeScene(host){
       </div>`)
     }
     else if(isProject())projectControls(host)
-    else if(host.querySelector('.seq,.bar,.live-path,.ff-compare,.gpu-story'))host.querySelector('footer').insertAdjacentHTML('beforeend',btn(icon('replay')+'Replay','replay()','replay'))
+    else if(host.querySelector('.seq,.bar,.live-path,.ff-compare,.gpu-story,.lf-leaders'))host.querySelector('footer').insertAdjacentHTML('beforeend',btn(icon('replay')+'Replay','replay()','replay'))
   }
 }
 function render(){
@@ -1932,7 +2085,7 @@ function overview(){
   active.scrollIntoView({block:'center'})
 }
 function help(){
-  const rows=[['←  →','Previous or next step'],['PgUp  PgDn','Navigate with a clicker'],['Home  End','First or last slide'],['R','Replay the slide'],['S','Show all GitHub statistics'],['O  G','Overview or jump to slide'],['P  N','Presenter notes'],['F  B','Fullscreen or switch theme'],['T','Start or stop timer'],['1  2  3','Choose a model view, example or source'],['Space','Play or pause a recording'],['Q','Enlarge codes on the final two slides']]
+  const rows=[['←  →','Previous or next step'],['PgUp  PgDn','Navigate with a clicker'],['Home  End','First or last slide'],['R','Replay the slide'],['S','Show all GitHub statistics'],['O  G','Overview or jump to slide'],['P  N','Presenter notes'],['F  B','Fullscreen or switch theme'],['T','Start or stop timer'],['1  2  3','Choose a view, example or source'],['Space','Play or pause a recording'],['1','Browse repositories on the project slide'],['Q','Enlarge codes on the closing slides']]
   dialog('Presenter controls','<div class="help-grid">'+rows.map(([k,t])=>'<div><kbd>'+k+'</kbd><span>'+t+'</span></div>').join('')+'</div><p>On a touch screen, swipe to navigate.</p>')
 }
 function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
@@ -1972,6 +2125,18 @@ function key(e){
   if(e.altKey||e.ctrlKey||e.metaKey)return
   const k=e.key.toLowerCase()
   if(modal.open){
+    if(modal.classList.contains('repo-dialog')){
+      if(/^[1-4]$/.test(k))directoryGroup(Number(k)-1)
+      if(['arrowleft','arrowright'].includes(k)){
+        const controls=[...modal.querySelectorAll('.repo-filters button')]
+        const i=controls.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+        const next=(i+(k==='arrowright'?1:-1)+controls.length)%controls.length
+        e.preventDefault()
+        directoryGroup(next)
+        controls[next].focus()
+      }
+      return
+    }
     if(k==='o'&&modal.classList.contains('overview'))modal.close()
     if(modal.classList.contains('d3-example')&&/^[1-3]$/.test(k))openDecision(Number(k)-1)
     if(modal.classList.contains('d3-scores')&&/^[12]$/.test(k))openScores(Number(k)-1)
@@ -2000,7 +2165,8 @@ function key(e){
   }
   if(currentKey()==='routerIntro')Object.assign(f,{'1':()=>selectRouterExample(0),'2':()=>selectRouterExample(1)})
   if(currentKey()==='community')Object.assign(f,{'2':showGrowth,s:finishCommunity})
-  if(['community','contacts'].includes(currentKey()))f.q=showProfiles
+  if(currentKey()==='ecosystem')f['1']=openDirectory
+  if(['community','ecosystem','lfLeaders','contacts'].includes(currentKey()))f.q=showProfiles
   if(currentKey()==='feedback')voices.forEach((_,i)=>f[i+1]=()=>showEvidence(i))
   if(currentKey()==='gpuServing')servingModes.forEach((_,i)=>f[i+1]=()=>selectServingMode(i))
   if(['intro','nextToken','architectures'].includes(currentKey()))Object.assign(f,{'1':()=>pick(0),'2':()=>pick(1)})
